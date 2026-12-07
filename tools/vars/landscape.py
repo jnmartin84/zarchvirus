@@ -1,0 +1,36 @@
+# landscape.c, models.c: the r1 range (0x0C2A-0x25C2): maps, landscape
+# renderer, depth-bucket dispatch, model drawing.
+STRUCTS = {
+    'DefTri': [('s16', 'x0'), ('s16', 'y0'), ('s16', 'x1'), ('s16', 'y1'), ('s16', 'x2'), ('s16', 'y2'),
+               ('u16', 'colour')],
+    'MVtx': [('s16', 'sx'), ('s16', 'sy'), ('s16', 'shx'), ('s16', 'shy')],
+}
+VARS = [
+    (0x011E, 's16', 3, 'g_cull_origin', '', 'model origin copy for the back-face test'),
+    (0x0124, 'u16', 1, 'g_deferred_end', '', 'saved end of the deferred triangle list (DS address)'),
+    (0x0180, 's16', 3, 'g_model_origin', '', 'current model origin (view coordinates)'),
+    (0x018C, 's16', 1, 'g_land_relx0', '', 'view X of grid vertex r=0, j=1'),
+    (0x018E, 's16', 1, 'g_land_relz0', '', 'view Z of that vertex'),
+    (0x0190, 'u16', 1, 'g_land_gx0', '', 'world x of that vertex'),
+    (0x0192, 'u16', 1, 'g_land_gz0', '', 'world z of that vertex'),
+    (0x019C, 's16', 1, 'g_level', '', 'landscape number 0..2'),
+    (0x019E, 's16', 1, 'g_level_built', '', 'landscape whose height map is built (-1 none)'),
+    (0x01B8, 'DefTri', 50, 'g_deferred_tris', '', 'deferred triangle list'),
+    (0x2658, 's16', 1, 'g_minimap_prev_h', '', 'previous minimap sample height'),
+    (0x2B10, 's16', 15, 'g_bolt_pts', '', 'lightning: S, P1, P2, P3, E'),
+    (0x2B32, 'u16', 10, 'g_bucket_dot_mask', 'const', '3898h mask table per bucket'),
+    (0x2B66, 'u16', 1, 'g_bucket_far', '', '0 / FFh: dots one row tall (buckets > 4)'),
+    (0x2B68, 'u8', 1, 'g_defer_faces', '', 'FFh: f_203D defers the faces'),
+    (0x2B69, 'u8', 1, 'g_below_ground', '', 'current model has a vertex under the terrain'),
+    (0x2B74, 'u8', 1, 'g_land_shift', '', 'noise sum shift'),
+    (0x2B75, 'u8', 1, 'g_land_negate', '', 'negate the noise'),
+    (0x2B76, 's16', 1, 'g_land_base', '', 'base height'),
+    (0x2B78, 'u16', 1, 'g_pad_x_limit', '', 'pad test x limit (900h / A00h)'),
+    (0x2B7A, 'u8', 1, 'g_land_fold', '', 'fold: v = -|v|'),
+    (0x2C5A, 'u8', 76, 'g_pad_colour', 'const', 'launch pad colours; indices 4Ch/4Dh read on into land_vtx[0] (low/high byte)'),
+    (0x2CA6, 's16', 264, 'g_land_vtx', '', 'projected grid: 12 rows x 11 x {sx, sy}'),
+    (0x2EB6, 'u8', 132, 'g_land_col', '', 'grid colours'),
+    (0x2F3A, 'u8', 8, 'g_infect_colour', 'const', 'colours of infected cells'),
+    (0xD690, 'MVtx', 64, 'g_model_vtx', '', 'projected model vertices D690..D88F (models start at D890; <= 20 used)'),
+    (0xF330, 'u16', 64, 'g_model_tab', 'const', 'model per object byte & 3Fh'),
+]

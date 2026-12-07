@@ -1,0 +1,11 @@
+# Build output
+/build/
+
+# The game's own files (bring your own copy; see README.md)
+*.[Ee][Xx][Ee]
+*.[Aa][Rr][Tt]
+
+.DS_Store
+
+# Python
+__pycache__/
